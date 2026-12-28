@@ -1,15 +1,123 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>ZenPlanner</title>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZenPlanner</title>
 <meta name="theme-color" content="#5d7f3c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;gap:14px;font:16px system-ui,sans-serif;background:#eef5e0;color:#4f6b34}
-a{background:#5d7f3c;color:#fff;padding:14px 34px;border-radius:99px;text-decoration:none;font-weight:700}</style></head><body>
-<h1>ZenPlanner 💸</h1><p id="info">Membuka aplikasi…</p><a id="buka" href="#">Buka</a>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#f3f7ec;color:#26331f}
+nav{position:fixed;top:0;bottom:0;left:0;width:200px;background:#4f6b34;padding:16px 10px;text-align:center;color:#fff}
+#foto{width:80px;height:80px;border-radius:50%;object-fit:cover;background:#b7d08f;color:#2f4220;display:inline-block;font:700 34px/80px system-ui;cursor:pointer;border:3px solid #dcebc0}
+nav button{display:block;width:100%;background:none;border:0;color:#fff;padding:12px;border-radius:10px;font:inherit;text-align:left;cursor:pointer}
+nav button.on{background:#7a9c52}
+main{margin-left:200px;padding:20px;max-width:780px}
+.hero{background:linear-gradient(135deg,#5d7f3c,#8fb35f);color:#fff;border-radius:18px;padding:22px}.hero b{display:block;font-size:30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.card{background:#fff;border:1px solid #dbe6c8;border-radius:14px;padding:14px;margin:10px 0}.grid .card{margin:0}
+.card b{display:block;font-size:18px}
+.r{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e8efdc}
+progress{width:100%;accent-color:#6f9445}
+input,select,.simpan{width:100%;font:inherit;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #c3d4a8;background:#fff;color:#26331f}
+.simpan{background:#5d7f3c;color:#fff;border:0;font-weight:700}
+@media(max-width:640px){nav{top:auto;width:100%;display:flex;padding:6px;z-index:1}nav label{position:fixed;top:8px;right:10px}#foto{width:48px;height:48px;font-size:22px;line-height:42px}nav button{text-align:center;padding:10px 2px}
+main{margin:0;padding:64px 12px 80px}}
+body{background:#fff}
+.bola{position:fixed;left:0;top:0;width:130px;height:46px;border-radius:99px;background:#6f944540;z-index:-1;pointer-events:none}
+h1.judul{text-align:center;margin:0 0 14px;font:800 34px 'Trebuchet MS',system-ui,sans-serif;letter-spacing:1px}
+h1.judul span{background:linear-gradient(90deg,#3f5a28,#8fb35f,#3f5a28);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilau 3s linear infinite}
+h1.judul i{font-style:normal;display:inline-block;animation:goyang 1.2s ease-in-out infinite alternate}
+h1.judul small{display:block;font:italic 14px Georgia,serif;color:#6f8558;letter-spacing:0}
+@keyframes kilau{to{background-position:200%}}
+@keyframes goyang{from{transform:rotate(-15deg)}to{transform:rotate(15deg) translateY(-5px)}}
+/* gaya aestetik */
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:linear-gradient(160deg,#f7faef,#e4efd2) fixed;min-height:100vh}
+header{text-align:center;margin-bottom:14px}header h1{margin:0;font-size:34px;font-weight:800;color:#4f6b34;letter-spacing:-1px}
+header p{margin:2px 0;color:#7a8c66}header span{display:inline-block;animation:goyang 1.4s ease-in-out infinite alternate}
+@keyframes goyang{from{transform:rotate(-14deg)}to{transform:rotate(14deg) translateY(-4px)}}
+nav{background:linear-gradient(180deg,#4f6b34,#7a9c52);box-shadow:4px 0 24px #4f6b3433}
+nav button{font-weight:600;margin-top:4px}nav button.on{background:#fff;color:#4f6b34}
+nav button::before{margin-right:8px}nav button:nth-of-type(1)::before{content:"🏡"}nav button:nth-of-type(2)::before{content:"✍️"}nav button:nth-of-type(3)::before{content:"🧾"}nav button:nth-of-type(4)::before{content:"📊"}
+.card{background:#ffffffc7;backdrop-filter:blur(10px);border:1px solid #fff;border-radius:22px;box-shadow:0 8px 24px #4f6b341f}
+.grid .card:nth-child(1)::before{content:"💰"}.grid .card:nth-child(2)::before{content:"🛍️"}.grid .card:nth-child(3)::before{content:"🐷"}.grid .card:nth-child(4)::before{content:"💡"}
+.grid .card::before{display:block;font-size:26px;margin-bottom:4px}
+.hero{border-radius:26px;box-shadow:0 14px 30px #5d7f3c55}.hero b{font-size:36px;font-weight:800}
+input,select{border-radius:14px}.simpan{border-radius:99px;background:linear-gradient(90deg,#5d7f3c,#8fb35f);cursor:pointer}
+@media(max-width:640px){nav{border-radius:22px 22px 0 0}nav button{font-size:12px}nav button::before{display:block;margin:0;font-size:18px}header{padding:0 48px}header h1{font-size:26px}}
+</style></head><body>
+<nav><label><span id="foto">Z</span><input type="file" id="pilih" accept="image/*" hidden></label></nav>
+<main>
+<header><h1>ZenPlanner <span>💸</span></h1><p>Catat hari ini, tenang esok hari ✨</p></header>
+<h1 class="judul"><i>💸</i> <span>ZenPlanner</span> <i>💰</i><small>catat rapi, hati tenang 🍵</small></h1>
+<div class="card" id="kunci" hidden><input type="password" id="pin" placeholder="Masukkan PIN"><button class="simpan" id="masukpin">Masuk 🔐</button></div>
+<input type="date" id="tanggal" min="2026-12-01" max="2027-12-31">
+<p id="info" role="status"></p>
+<section id="Beranda"><div class="hero">Sisa anggaran <span id="bulan"></span><b id="sisa">-</b></div><div class="grid" id="kartu"></div>
+<div class="card"><h3>Pengeluaran per kategori</h3><div id="kat"></div></div></section>
+<section id="Catat" hidden><div class="card">
+<select id="jenis"><option value="keluar">Pengeluaran</option><option value="tabung">Tabungan</option><option value="masuk">Pemasukan</option><option value="tagihan">Bayar tagihan</option></select>
+<select id="kategori"></select><input id="nama" placeholder="Nama, mis. Beli lauk">
+<input id="jumlah" type="number" inputmode="numeric" placeholder="Jumlah (Rp)"><input id="ket" placeholder="Keterangan (opsional)">
+<button class="simpan" id="simpan">Simpan</button></div></section>
+<section id="Riwayat" hidden><div class="card" id="riwayat"></div></section>
+<section id="Rekap" hidden><div class="card" id="rekap"></div></section>
+</main>
 <script>
-// GANTI dengan URL Web App Anda (yang berakhiran /exec)
-const URL_APLIKASI = 'https://script.google.com/macros/s/AKfycbzAn-KpTzH2BrpjSIZCCvq6omvb13tNdg7Ba05eBk73V_AcRqMfITw7d41KRuhzkZ7YEQ/exec';
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-if (URL_APLIKASI.startsWith('https://script.google.com/')) {
-  document.getElementById('buka').href = URL_APLIKASI;
- if (matchMedia('(display-mode: standalone)').matches) location.href = URL_APLIKASI;
-} else document.getElementById('info').textContent = 'URL aplikasi belum diisi.';
+const $=id=>document.getElementById(id),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+let data;
+function el(tag,cls,...isi){const e=document.createElement(tag);e.className=cls;e.append(...isi);return e}
+const baris=(a,b)=>el('div','r',el('span','',a),el('strong','',b));
+function buka(n){for(const s of document.querySelectorAll('section'))s.hidden=s.id!==n;
+ for(const b of document.querySelectorAll('nav button'))b.className=b.textContent===n?'on':''}
+for(const n of['Beranda','Catat','Riwayat','Rekap']){const b=el('button','',n);b.onclick=()=>buka(n);document.querySelector('nav').append(b)}
+buka('Beranda');
+function isi(){$('kategori').replaceChildren(...(data?data.opsi[$('jenis').value]:[]).map(t=>new Option(t)))}
+function tampil(d){
+ data=d;const r=d.ringkas,lama=$('kategori').value;
+ isi();if(d.opsi[$('jenis').value].includes(lama))$('kategori').value=lama;
+ $('bulan').textContent=d.bulan;$('sisa').textContent=rp(r.sisa);
+ $('kartu').replaceChildren(...[['Pemasukan',r.masuk],['Pengeluaran',r.keluar],['Tabungan',r.tabung],['Tagihan',r.tagihan]].map(x=>el('div','card',x[0],el('b','',rp(x[1])))));
+ const tot={};d.keluar.forEach(x=>tot[x.kat]=(tot[x.kat]||0)+x.jml);
+ const max=Math.max(1,...Object.values(tot));
+ $('kat').replaceChildren(...Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=el('progress','');p.max=max;p.value=v;return el('div','',baris(k,rp(v)),p)}));
+ $('riwayat').replaceChildren(...d.keluar.concat(d.tabung).map(x=>baris(x.tgl+' · '+x.nama+' ('+x.kat+')',rp(x.jml))));
+ $('rekap').replaceChildren(...d.rekap.map(x=>baris(x.nama,rp(x.sisa))));
+}
+const URL_APLIKASI='https://script.google.com/macros/s/AKfycbxZh5D_6sFXncjT295QM5_oohOQmzfJgfrKBNTC6Q6460vvWm7meTRKBPT5ZGX75_lZxQ/exec';
+let pin='';try{pin=localStorage.getItem('zen-pin')||''}catch(e){}
+async function panggil(q,sukses){
+ if(!pin){$('kunci').hidden=false;return}
+ $('info').textContent='Memproses…';$('simpan').disabled=true;
+ try{
+  const d=await(await fetch(URL_APLIKASI,{method:'POST',body:JSON.stringify({...q,pin,tanggal:$('tanggal').value})})).json();
+  if(d.error){$('info').textContent=d.error;if(d.error==='PIN salah'){pin='';$('kunci').hidden=false}return}
+  $('kunci').hidden=true;try{localStorage.setItem('zen-pin',pin)}catch(e){}
+  $('info').textContent=q.aksi?'Tersimpan ✓':'';tampil(d);if(sukses)sukses();
+ }catch(e){$('info').textContent='Koneksi gagal. Cek internet, lalu cek sheet sebelum mengulang.'}
+ finally{$('simpan').disabled=false}
+}
+$('masukpin').onclick=()=>{pin=$('pin').value.trim();panggil({})};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+$('jenis').onchange=isi;$('tanggal').onchange=()=>panggil({});
+$('simpan').onclick=()=>{const q={aksi:'simpan'};for(const k of['jenis','kategori','nama','jumlah','ket'])q[k]=$(k).value;
+ panggil(q,()=>{for(const k of['nama','jumlah','ket'])$(k).value=''})};
+function pasang(u){const i=el('img','');i.id='foto';i.src=u;i.alt='Foto';$('foto').replaceWith(i)}
+try{const u=localStorage.getItem('zen-foto');if(u)pasang(u)}catch(e){}
+$('pilih').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ const g=await createImageBitmap(f),s=Math.min(g.width,g.height),c=el('canvas','');c.width=c.height=240;
+ c.getContext('2d').drawImage(g,(g.width-s)/2,(g.height-s)/2,s,s,0,0,240,240);
+ const u=c.toDataURL('image/jpeg',.85);pasang(u);try{localStorage.setItem('zen-foto',u)}catch(x){}};
+$('tanggal').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+panggil({});
+</script><script>
+(()=>{const acak=(a,b)=>a+Math.random()*(b-a),D=110;
+const B=[...Array(6)].map(()=>{const e=document.createElement('div');e.className='bola';document.body.append(e);
+ return{e,x:acak(0,innerWidth-130),y:acak(0,innerHeight-130),vx:acak(3,6)*(Math.random()<.5?-1:1),vy:acak(3,6)*(Math.random()<.5?-1:1),a:acak(0,360),s:acak(3,7)}});
+function jalan(){
+ for(const b of B){b.x+=b.vx;b.y+=b.vy;b.a+=b.s;
+  if(b.x<0||b.x>innerWidth-130){b.vx=b.x<0?Math.abs(b.vx):-Math.abs(b.vx)}
+  if(b.y<0||b.y>innerHeight-46){b.vy=b.y<0?Math.abs(b.vy):-Math.abs(b.vy)}}
+ B.forEach((p,i)=>B.slice(i+1).forEach(q=>{
+  const dx=q.x-p.x,dy=q.y-p.y,j=Math.hypot(dx,dy)||1;if(j>D)return;
+  const nx=dx/j,ny=dy/j,v=(p.vx-q.vx)*nx+(p.vy-q.vy)*ny;if(v<=0)return;
+  p.vx-=v*nx;p.vy-=v*ny;q.vx+=v*nx;q.vy+=v*ny;p.s=-p.s;q.s=-q.s}));
+ for(const b of B)b.e.style.transform=`translate(${b.x}px,${b.y}px) rotate(${b.a}deg)`;
+ requestAnimationFrame(jalan)}
+jalan()})();
 </script></body></html>
