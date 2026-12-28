@@ -10,6 +10,6 @@ const URL_APLIKASI = 'https://script.google.com/macros/s/AKfycbzAn-KpTzH2BrpjSIZ
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 if (URL_APLIKASI.startsWith('https://script.google.com/')) {
   document.getElementById('buka').href = URL_APLIKASI;
-  setTimeout(() => location.href = URL_APLIKASI, 1200);
+ if (matchMedia('(display-mode: standalone)').matches) location.href = URL_APLIKASI;
 } else document.getElementById('info').textContent = 'URL aplikasi belum diisi.';
 </script></body></html>
