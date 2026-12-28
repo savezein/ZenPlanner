@@ -79,7 +79,7 @@ function tampil(d){
  $('riwayat').replaceChildren(...d.keluar.concat(d.tabung).map(x=>baris(x.tgl+' · '+x.nama+' ('+x.kat+')',rp(x.jml))));
  $('rekap').replaceChildren(...d.rekap.map(x=>baris(x.nama,rp(x.sisa))));
 }
-const URL_APLIKASI='https://script.google.com/macros/s/AKfycbxZh5D_6sFXncjT295QM5_oohOQmzfJgfrKBNTC6Q6460vvWm7meTRKBPT5ZGX75_lZxQ/exec';
+const URL_APLIKASI='https://script.google.com/macros/s/AKfycbw8wOzIclrIvo9FW5w8aoK4G14sakBK8gTPWR1khX8xB42JlE7WxLlu3e8mxjC9X4Ddgw/exec';
 let pin='';try{pin=localStorage.getItem('zen-pin')||''}catch(e){}
 async function panggil(q,sukses){
  if(!pin){$('kunci').hidden=false;return}
