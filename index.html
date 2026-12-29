@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZenPlanner</title>
-<meta name="theme-color" content="#5d7f3c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#5d7f3c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon2-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#f3f7ec;color:#26331f}
@@ -52,6 +52,30 @@ body{background:linear-gradient(135deg,#fbf7ee,#e3f0cf,#fde8e4,#e6f3ea);backgrou
 input,select{border:2px solid #fff;background:#ffffffd9;box-shadow:0 4px 14px #4f6b341a}
 input:focus,select:focus{outline:2px solid #94b866}
 nav button{border-radius:99px;transition:.25s}nav button.on{background:linear-gradient(135deg,#fffdf5,#e6f3cf);box-shadow:0 6px 14px #26331f40}
+/* pastel matcha */
+body{background:radial-gradient(circle at 10% 5%,#fff1d6 0,transparent 40%),radial-gradient(circle at 95% 30%,#ffe0d9 0,transparent 38%),radial-gradient(circle at 20% 95%,#cfe8c4 0,transparent 45%),#f4f8ea;background-attachment:fixed}
+.bola{background:linear-gradient(90deg,#a9c97855,#ffd9a055)}
+.simpan{background:linear-gradient(120deg,#4f6b34,#8fb35f 60%,#e7b866);border-radius:99px;padding:15px;letter-spacing:.5px;box-shadow:0 5px 0 #3d5428,0 10px 22px #4f6b3444;transition:transform .12s,box-shadow .12s}
+.simpan:active{transform:translateY(4px);box-shadow:0 1px 0 #3d5428}
+input,select{border:1.5px solid #d5e3bb;box-shadow:0 3px 10px #4f6b3414}
+input:focus,select:focus{outline:3px solid #a9c97888}
+nav button{transition:transform .15s}nav button:active{transform:scale(.92)}
+nav button.on{background:linear-gradient(135deg,#fffdf3,#e9f4cf);color:#3d5428;box-shadow:0 4px 12px #0002}
+.grid .card:nth-child(1){background:#e8f5d6}.grid .card:nth-child(2){background:#ffe7df}.grid .card:nth-child(3){background:#fff0cf}.grid .card:nth-child(4){background:#e2f0f4}
+/* latar & tombol bergerak */
+body{background:linear-gradient(120deg,#f6f9ec,#d9ebc0,#fdf3d8,#cfe8dc,#eef5e0)!important;background-size:400% 400%!important;animation:warna 14s ease infinite}
+@keyframes warna{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.bola{background:linear-gradient(90deg,#8fb35f55,#e8c66a44)}
+.simpan{position:relative;background:linear-gradient(90deg,#4f6b34,#9dbf6a,#d9b657,#4f6b34)!important;background-size:300% 100%!important;animation:kilau 5s linear infinite;box-shadow:0 8px 20px #4f6b3455;letter-spacing:.5px;transition:transform .15s}
+@keyframes kilau{to{background-position:300% 0}}
+.simpan:active,nav button:active{transform:scale(.95)}
+nav button{display:flex;align-items:center;gap:10px;transition:.2s}
+nav button::before{content:""!important;width:22px;height:22px;flex:none;margin:0!important;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+@media(max-width:640px){nav button{flex-direction:column;gap:3px;flex:1}}
+nav button:nth-of-type(1){--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2011l9-8%209%208M5%2010v10h14V10M10%2020v-6h4v6%27/%3E%3C/svg%3E")}
+nav button:nth-of-type(2){--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M12%208v8M8%2012h8%27/%3E%3C/svg%3E")}
+nav button:nth-of-type(3){--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%203h12v18l-3-2-3%202-3-2-3%202zM9%208h6M9%2012h6%27/%3E%3C/svg%3E")}
+nav button:nth-of-type(4){--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2020V11M10%2020V4M16%2020v-7M22%2020H2%27/%3E%3C/svg%3E")}
 </style></head><body>
 <nav></nav>
 <main>
