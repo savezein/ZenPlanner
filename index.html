@@ -43,6 +43,15 @@ input,select{border-radius:14px}.simpan{border-radius:99px;background:linear-gra
 #banner{display:block!important;position:static!important;margin-bottom:14px}
 #banner #foto{display:block;width:100%!important;height:200px!important;border-radius:24px;object-fit:cover;border:4px solid #fff;background:#b7d08f;color:#2f4220;font:600 16px/192px system-ui,sans-serif;text-align:center;cursor:pointer;box-shadow:0 8px 24px #4f6b3433}
 @media(max-width:640px){main{padding-top:12px!important}#banner #foto{height:160px!important;line-height:152px}header{padding:0!important}}
+#banner img#foto{height:auto!important;aspect-ratio:2/1}
+body{background:linear-gradient(135deg,#fbf7ee,#e3f0cf,#fde8e4,#e6f3ea);background-size:320% 320%;animation:warna 16s ease infinite alternate}
+@keyframes warna{from{background-position:0 0}to{background-position:100% 100%}}
+.bola{background:linear-gradient(90deg,#a9c97a55,#f4c7c355)}
+.simpan{background:linear-gradient(90deg,#5d7f3c,#94b866,#5d7f3c);background-size:200%;border:2px solid #fff;box-shadow:0 8px 18px #5d7f3c55;letter-spacing:.5px;transition:.3s}
+.simpan:hover{background-position:100%;transform:translateY(-2px)}.simpan:active,nav button:active{transform:scale(.96)}
+input,select{border:2px solid #fff;background:#ffffffd9;box-shadow:0 4px 14px #4f6b341a}
+input:focus,select:focus{outline:2px solid #94b866}
+nav button{border-radius:99px;transition:.25s}nav button.on{background:linear-gradient(135deg,#fffdf5,#e6f3cf);box-shadow:0 6px 14px #26331f40}
 </style></head><body>
 <nav></nav>
 <main>
@@ -103,9 +112,9 @@ $('simpan').onclick=()=>{const q={aksi:'simpan'};for(const k of['jenis','kategor
 function pasang(u){const i=el('img','');i.id='foto';i.src=u;i.alt='Foto';$('foto').replaceWith(i)}
 try{const u=localStorage.getItem('zen-banner');if(u)pasang(u)}catch(e){}
 $('pilih').onchange=async e=>{const f=e.target.files[0];if(!f)return;
- const g=await createImageBitmap(f),c=el('canvas','');c.width=1200;c.height=400;
- const k=Math.max(1200/g.width,400/g.height),w=g.width*k,t=g.height*k;
- c.getContext('2d').drawImage(g,(1200-w)/2,(400-t)*.3,w,t);
+ const g=await createImageBitmap(f),c=el('canvas','');c.width=1200;c.height=600;
+ const k=Math.max(1200/g.width,600/g.height),w=g.width*k,t=g.height*k;
+ c.getContext('2d').drawImage(g,(1200-w)/2,(600-t)*.3,w,t);
  const u=c.toDataURL('image/jpeg',.85);pasang(u);try{localStorage.setItem('zen-banner',u)}catch(x){}};
 $('tanggal').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 panggil({});
