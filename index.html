@@ -40,9 +40,13 @@ nav button::before{margin-right:8px}nav button:nth-of-type(1)::before{content:"�
 .hero{border-radius:26px;box-shadow:0 14px 30px #5d7f3c55}.hero b{font-size:36px;font-weight:800}
 input,select{border-radius:14px}.simpan{border-radius:99px;background:linear-gradient(90deg,#5d7f3c,#8fb35f);cursor:pointer}
 @media(max-width:640px){nav{border-radius:22px 22px 0 0}nav button{font-size:12px}nav button::before{display:block;margin:0;font-size:18px}header{padding:0 48px}header h1{font-size:26px}}
+#banner{display:block!important;position:static!important;margin-bottom:14px}
+#banner #foto{display:block;width:100%!important;height:200px!important;border-radius:24px;object-fit:cover;border:4px solid #fff;background:#b7d08f;color:#2f4220;font:600 16px/192px system-ui,sans-serif;text-align:center;cursor:pointer;box-shadow:0 8px 24px #4f6b3433}
+@media(max-width:640px){main{padding-top:12px!important}#banner #foto{height:160px!important;line-height:152px}header{padding:0!important}}
 </style></head><body>
-<nav><label><span id="foto">Z</span><input type="file" id="pilih" accept="image/*" hidden></label></nav>
+<nav></nav>
 <main>
+<label id="banner"><span id="foto">📷 Ketuk untuk pasang foto</span><input type="file" id="pilih" accept="image/*" hidden></label>
 <header><h1>ZenPlanner <span>💸</span></h1><p>Catat hari ini, tenang esok hari ✨</p></header>
 <div class="card" id="kunci" hidden><input type="password" id="pin" placeholder="Masukkan PIN"><button class="simpan" id="masukpin">Masuk 🔐</button></div>
 <input type="date" id="tanggal" min="2026-12-01" max="2027-12-31">
@@ -97,11 +101,12 @@ $('jenis').onchange=isi;$('tanggal').onchange=()=>panggil({});
 $('simpan').onclick=()=>{const q={aksi:'simpan'};for(const k of['jenis','kategori','nama','jumlah','ket'])q[k]=$(k).value;
  panggil(q,()=>{for(const k of['nama','jumlah','ket'])$(k).value=''})};
 function pasang(u){const i=el('img','');i.id='foto';i.src=u;i.alt='Foto';$('foto').replaceWith(i)}
-try{const u=localStorage.getItem('zen-foto');if(u)pasang(u)}catch(e){}
+try{const u=localStorage.getItem('zen-banner');if(u)pasang(u)}catch(e){}
 $('pilih').onchange=async e=>{const f=e.target.files[0];if(!f)return;
- const g=await createImageBitmap(f),s=Math.min(g.width,g.height),c=el('canvas','');c.width=c.height=240;
- c.getContext('2d').drawImage(g,(g.width-s)/2,(g.height-s)/2,s,s,0,0,240,240);
- const u=c.toDataURL('image/jpeg',.85);pasang(u);try{localStorage.setItem('zen-foto',u)}catch(x){}};
+ const g=await createImageBitmap(f),c=el('canvas','');c.width=1200;c.height=400;
+ const k=Math.max(1200/g.width,400/g.height),w=g.width*k,t=g.height*k;
+ c.getContext('2d').drawImage(g,(1200-w)/2,(400-t)*.3,w,t);
+ const u=c.toDataURL('image/jpeg',.85);pasang(u);try{localStorage.setItem('zen-banner',u)}catch(x){}};
 $('tanggal').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 panggil({});
 </script><script>
